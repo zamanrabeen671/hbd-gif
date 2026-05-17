@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Machud 🎉</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0d0020; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: sans-serif; }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(700px) rotate(720deg); opacity: 0; }
+    }
+    @keyframes balloonFloat {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-18px) rotate(3deg); }
+    }
+    @keyframes candleFlicker {
+      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 1; }
+      25% { transform: scaleY(1.2) scaleX(0.85); opacity: 0.9; }
+      75% { transform: scaleY(0.85) scaleX(1.15); opacity: 0.95; }
+    }
+    @keyframes textBounce {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.05); }
+    }
+    @keyframes slideUp {
+      0% { transform: translateY(60px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes partyHatBob {
+      0%, 100% { transform: translateX(-48%) rotate(-6deg) translateY(0); }
+      50% { transform: translateX(-48%) rotate(6deg) translateY(-6px); }
+    }
+    @keyframes floatSide {
+      0%, 100% { transform: translateX(0) translateY(0); }
+      33% { transform: translateX(8px) translateY(-5px); }
+      66% { transform: translateX(-5px) translateY(-8px); }
+    }
+    @keyframes starSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.3); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    @keyframes rainbowText {
+      0% { color: #ff4b6e; }
+      20% { color: #FFD700; }
+      40% { color: #00C8FF; }
+      60% { color: #FF8C00; }
+      80% { color: #9B59B6; }
+      100% { color: #ff4b6e; }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.08); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: translateX(-50%) rotate(-5deg); }
+      50% { transform: translateX(-50%) rotate(5deg); }
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      min-height: 640px;
+      background: linear-gradient(180deg, #1a0533 0%, #2d0a5e 40%, #1a0533 100%);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    #confetti-container {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 10; overflow: hidden;
+    }
+
+    /* Balloons */
+    .balloon { position: absolute; z-index: 5; }
+    .b1 { top: 60px; left: 30px; animation: balloonFloat 2.8s ease-in-out infinite; }
+    .b2 { top: 40px; left: 85px; animation: balloonFloat 3.2s ease-in-out infinite 0.5s; }
+    .b3 { top: 55px; right: 30px; animation: balloonFloat 2.5s ease-in-out infinite 1s; }
+    .b4 { top: 35px; right: 85px; animation: balloonFloat 3.0s ease-in-out infinite 1.5s; }
+
+    /* Photo section */
+    .photo-section {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 70px;
+      position: relative;
+      z-index: 6;
+    }
+    .photo-wrapper {
+      position: relative;
+      display: inline-block;
+      animation: popIn 0.8s ease-out forwards;
+    }
+    .party-hat {
+      position: absolute;
+      top: -72px; left: 50%;
+      transform: translateX(-48%);
+      animation: partyHatBob 1.5s ease-in-out infinite;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .photo-circle {
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 6px solid #FFD700;
+      box-shadow: 0 0 35px rgba(255,215,0,0.8), 0 0 70px rgba(255,215,0,0.3);
+    }
+    .photo-circle img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+    .sunglasses {
+      position: absolute;
+      top: 78px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 46px;
+      animation: wiggle 1.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Texts */
+    .hbd-text {
+      text-align: center;
+      margin-top: 22px;
+      position: relative; z-index: 7;
+      animation: slideUp 1s ease-out 0.3s both;
+      font-size: 28px; font-weight: 900;
+      text-shadow: 3px 3px 0 #cc3a5a, 0 0 20px rgba(255,215,0,0.8);
+      animation: textBounce 1.8s ease-in-out infinite, rainbowText 2s linear infinite, slideUp 1s ease-out 0.3s both;
+      letter-spacing: 2px;
+    }
+    .machud-text {
+      text-align: center;
+      margin-top: 6px;
+      position: relative; z-index: 7;
+      font-size: 40px; font-weight: 900;
+      color: #FFD700;
+      text-shadow: 4px 4px 0 #8B0000, 0 0 25px rgba(255,100,0,0.9);
+      animation: textBounce 1.4s ease-in-out infinite 0.3s, slideUp 1s ease-out 0.45s both;
+      letter-spacing: 5px;
+    }
+    .subtitle {
+      text-align: center;
+      margin-top: 6px;
+      position: relative; z-index: 7;
+      font-size: 15px; color: #ff9fd4; font-style: italic;
+      animation: textBounce 2.2s ease-in-out infinite 0.4s, slideUp 1s ease-out 0.6s both;
+    }
+
+    /* Cake */
+    .cake-section {
+      display: flex; justify-content: center;
+      margin-top: 18px;
+      position: relative; z-index: 6;
+      animation: slideUp 1s ease-out 0.8s both;
+    }
+    .flame1 { animation: candleFlicker 0.5s ease-in-out infinite; }
+    .flame2 { animation: candleFlicker 0.5s ease-in-out infinite 0.15s; }
+    .flame3 { animation: candleFlicker 0.5s ease-in-out infinite 0.3s; }
+
+    /* Floating emojis */
+    .emoji { position: absolute; font-size: 22px; }
+    .e1 { top: 200px; left: 15px; animation: floatSide 3s ease-in-out infinite; }
+    .e2 { top: 250px; right: 15px; animation: floatSide 2.5s ease-in-out infinite 0.8s; }
+    .e3 { top: 400px; left: 20px; font-size: 18px; animation: floatSide 3.5s ease-in-out infinite 0.3s; }
+    .e4 { top: 420px; right: 20px; font-size: 18px; animation: floatSide 2.8s ease-in-out infinite 1.2s; }
+    .e5 { bottom: 60px; left: 25px; animation: starSpin 4s linear infinite; }
+    .e6 { bottom: 60px; right: 25px; animation: starSpin 3s linear infinite reverse; }
+
+    .footer {
+      text-align: center;
+      padding: 10px 0 14px;
+      position: relative; z-index: 7;
+      font-size: 12px; color: rgba(255,255,255,0.5);
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <div id="stars"></div>
+  <div id="confetti-container"></div>
+
+  <!-- Balloons -->
+  <div class="balloon b1">
+    <svg width="50" height="70" viewBox="0 0 50 70"><ellipse cx="25" cy="25" rx="20" ry="24" fill="#FF4B6E"/><path d="M25 49 Q22 55 25 62 Q28 55 25 49" fill="#FF4B6E"/><ellipse cx="18" cy="18" rx="5" ry="6" fill="rgba(255,255,255,0.25)"/></svg>
+  </div>
+  <div class="balloon b2">
+    <svg width="50" height="70" viewBox="0 0 50 70"><ellipse cx="25" cy="25" rx="20" ry="24" fill="#FFD700"/><path d="M25 49 Q22 55 25 62 Q28 55 25 49" fill="#FFD700"/><ellipse cx="18" cy="18" rx="5" ry="6" fill="rgba(255,255,255,0.25)"/></svg>
+  </div>
+  <div class="balloon b3">
+    <svg width="50" height="70" viewBox="0 0 50 70"><ellipse cx="25" cy="25" rx="20" ry="24" fill="#00C8FF"/><path d="M25 49 Q22 55 25 62 Q28 55 25 49" fill="#00C8FF"/><ellipse cx="18" cy="18" rx="5" ry="6" fill="rgba(255,255,255,0.25)"/></svg>
+  </div>
+  <div class="balloon b4">
+    <svg width="50" height="70" viewBox="0 0 50 70"><ellipse cx="25" cy="25" rx="20" ry="24" fill="#FF8C00"/><path d="M25 49 Q22 55 25 62 Q28 55 25 49" fill="#FF8C00"/><ellipse cx="18" cy="18" rx="5" ry="6" fill="rgba(255,255,255,0.25)"/></svg>
+  </div>
+
+  <!-- Photo + Hat -->
+  <div class="photo-section">
+    <div class="photo-wrapper">
+      <div class="party-hat">
+        <svg width="90" height="80" viewBox="0 0 90 80">
+          <polygon points="45,2 6,76 84,76" fill="#FF4B6E" stroke="#cc3a5a" stroke-width="1.5"/>
+          <polygon points="45,2 27,39 63,39" fill="#FFD700" opacity="0.85"/>
+          <line x1="6" y1="76" x2="84" y2="76" stroke="#FFD700" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="45" cy="3" r="6" fill="#FFD700"/>
+          <text x="30" y="58" font-size="11" fill="white" opacity="0.9">★</text>
+          <text x="52" y="62" font-size="9" fill="white" opacity="0.8">★</text>
+          <text x="42" y="72" font-size="10" fill="white" opacity="0.7">★</text>
+        </svg>
+      </div>
+      <div class="photo-circle">
+        <!-- REPLACE the src below with your image path -->
+        <img src="./candid.jpg" alt="Birthday person" id="user-photo"/>
+      </div>
+      <!-- <div class="sunglasses">😎</div> -->
+    </div>
+  </div>
+
+  <!-- Texts -->
+  <div class="hbd-text">🎂 HAPPY BIRTHDAY 🎂</div>
+  <div class="machud-text">MACHUD 💀😂</div>
+  <div class="subtitle">"bhai tu pagal hai 😂🎉"</div>
+
+  <!-- Cake -->
+  <div class="cake-section">
+    <svg width="160" height="100" viewBox="0 0 160 100">
+      <rect x="15" y="55" width="130" height="42" rx="6" fill="#FF6B9D"/>
+      <rect x="15" y="55" width="130" height="10" rx="3" fill="#FF4B6E"/>
+      <rect x="35" y="30" width="90" height="30" rx="5" fill="#FF8FB5"/>
+      <rect x="35" y="30" width="90" height="8" rx="3" fill="#FF6B9D"/>
+      <path d="M35 30 Q40 22 45 30 Q50 22 55 30 Q60 22 65 30 Q70 22 75 30 Q80 22 85 30 Q90 22 95 30 Q100 22 105 30 Q110 22 115 30 Q120 22 125 30" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/>
+      <rect x="62" y="10" width="8" height="22" rx="2" fill="#FFD700"/>
+      <rect x="76" y="8" width="8" height="24" rx="2" fill="#00C8FF"/>
+      <rect x="90" y="10" width="8" height="22" rx="2" fill="#FF4B6E"/>
+      <ellipse cx="66" cy="9" rx="4" ry="6" fill="#FF8C00" class="flame1"/>
+      <ellipse cx="66" cy="8" rx="2" ry="3" fill="#FFD700"/>
+      <ellipse cx="80" cy="7" rx="4" ry="6" fill="#FF8C00" class="flame2"/>
+      <ellipse cx="80" cy="6" rx="2" ry="3" fill="#FFD700"/>
+      <ellipse cx="94" cy="9" rx="4" ry="6" fill="#FF8C00" class="flame3"/>
+      <ellipse cx="94" cy="8" rx="2" ry="3" fill="#FFD700"/>
+      <circle cx="40" cy="74" r="5" fill="#FFD700"/>
+      <circle cx="60" cy="70" r="4" fill="white"/>
+      <circle cx="80" cy="74" r="5" fill="#FFD700"/>
+      <circle cx="100" cy="70" r="4" fill="white"/>
+      <circle cx="120" cy="74" r="5" fill="#FFD700"/>
+    </svg>
+  </div>
+
+  <!-- Floating emojis -->
+  <div class="emoji e1">🎊</div>
+  <div class="emoji e2">🎁</div>
+  <div class="emoji e3">✨</div>
+  <div class="emoji e4">🌟</div>
+  <div class="emoji e5">⭐</div>
+  <div class="emoji e6">⭐</div>
+
+  <div class="footer">🎉 Tera din aaye aur tu hansta rahe, machud! 🎉</div>
+</div>
+
+<script>
+  document.getElementById('user-photo').src = './candid.jpg';
+
+  // Confetti
+  const container = document.getElementById('confetti-container');
+  const colors = ['#FF4B6E','#FFD700','#00C8FF','#FF8C00','#9B59B6','#2ECC71','#FF69B4','#00FF7F'];
+  const shapes = ['■','●','▲','★','♦'];
+  function makeConfetti() {
+    for (let i = 0; i < 5; i++) {
+      const el = document.createElement('div');
+      el.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+      el.style.cssText = `position:absolute;top:-20px;left:${Math.random()*100}%;color:${colors[Math.floor(Math.random()*colors.length)]};font-size:${8+Math.random()*12}px;animation:confettiFall ${2.5+Math.random()*3}s linear forwards;pointer-events:none;`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 6000);
+    }
+  }
+  makeConfetti();
+  setInterval(makeConfetti, 500);
+
+  // Stars
+  const starsDiv = document.getElementById('stars');
+  starsDiv.style.cssText = 'position:absolute;width:100%;height:100%;top:0;left:0;z-index:1;';
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('div');
+    s.style.cssText = `position:absolute;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;background:white;border-radius:50%;top:${Math.random()*100}%;left:${Math.random()*100}%;opacity:${0.4+Math.random()*0.6};`;
+    starsDiv.appendChild(s);
+  }
+</script>
+</body>
+</html>
